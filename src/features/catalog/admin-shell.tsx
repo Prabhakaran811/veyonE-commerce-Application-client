@@ -1,0 +1,25 @@
+import Link from "next/link";
+import { LayoutDashboard, Layers3 } from "lucide-react";
+import type { ReactNode } from "react";
+
+export function AdminShell({ children, catalogue }: { children: ReactNode; catalogue: boolean }) {
+  return (
+    <div className="mx-auto grid w-full max-w-[96rem] gap-5 p-4 sm:p-6 lg:grid-cols-[15rem_minmax(0,1fr)]">
+      <aside className="rounded-xl bg-navy p-4 text-white lg:min-h-[75vh]">
+        <nav aria-label="Administration" className="space-y-4 text-sm">
+          <Link href="/admin/dashboard" className="flex items-center gap-2 rounded-md px-3 py-2 hover:bg-white/15"><LayoutDashboard size={18} aria-hidden="true" />Dashboard</Link>
+          {catalogue && <details open className="rounded-md bg-white/10 p-2">
+            <summary className="cursor-pointer px-2 py-2 font-medium"><Layers3 size={16} className="mr-2 inline" aria-hidden="true" />Catalog Management</summary>
+            <ul className="space-y-1 pl-2">
+              <li><Link className="block rounded px-3 py-2 hover:bg-white/15" href="/admin/categories">Categories</Link></li>
+              <li><Link className="block rounded px-3 py-2 hover:bg-white/15" href="/admin/subcategories">Subcategories</Link></li>
+              <li className="px-3 py-2 text-slate-300">Products (future module)</li>
+              <li className="px-3 py-2 text-slate-300">Brands (future module)</li>
+            </ul>
+          </details>}
+        </nav>
+      </aside>
+      <div className="min-w-0">{children}</div>
+    </div>
+  );
+}
