@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { EmptyState } from "@/components/page-state";
+import { ProductCatalogue } from "@/features/products/catalog";
 import { PageContainer } from "@/components/store-shell";
 import { CategoryArtwork } from "@/features/catalog/public-categories";
 import { readCategory } from "@/features/catalog/server-category";
@@ -29,7 +29,7 @@ export default async function Page({ params }: Props) {
       </nav>
       <div className="flex items-center gap-4"><CategoryArtwork url={item.imageUrl} /><h1 className="text-3xl font-bold">{item.name}</h1></div>
       <p className="whitespace-pre-line text-muted-foreground">{item.description || item.shortDescription}</p>
-      <EmptyState title={item.productCount + " products"} description="Product listings will appear here when published." />
+      <ProductCatalogue scope={{ category: category.slug, subcategory: item.slug }} emptyTitle="No products available in this subcategory yet." />
     </PageContainer>
   );
 }

@@ -29,7 +29,9 @@ const passwordsMatch = (data: { password: string; confirmPassword: string }) => 
 const mismatch = { path: ["confirmPassword"], message: "Passwords must match" };
 const token = z.string().regex(/^[A-Za-z0-9_-]{43}$/, "Open the link from your email");
 const forms = {
-  login: z.object({ email, password: z.string().min(1, "Enter your password").max(128), rememberMe: z.boolean() }),
+  login: z.object({ email: z.union([email, z.string().trim().toLowerCase().regex(/^[a-z0-9][a-z0-9_.-]{2,39}$/)], {
+    error: "Enter a valid email address or Super Admin username",
+  }), password: z.string().min(1, "Enter your password").max(128), rememberMe: z.boolean() }),
   register: z.object({
     fullName: z.string().trim().min(2, "Enter your full name").max(120),
     email,
@@ -148,7 +150,9 @@ export function AuthForm({ mode, next, google }: { mode: Mode; next?: string; go
       {google && googleMessages[google] && <p role="alert" className="rounded-md bg-muted p-3 text-sm">{googleMessages[google]}</p>}
       <form className="space-y-4" onSubmit={handleSubmit(submit)} noValidate>
         {active === "register" && field("fullName", "Full name", { autoComplete: "name", maxLength: 120 })}
-        {showsEmail && field("email", "Email address", { type: "email", autoComplete: "email", maxLength: 254 })}
+        {showsEmail && field("email", active === "login" ? "Email address or Super Admin username" : "Email address", {
+          type: active === "login" ? "text" : "email", autoComplete: active === "login" ? "username" : "email", maxLength: 254,
+        })}
         {active === "register" && field("phone", "Mobile number (optional)", { type: "tel", autoComplete: "tel", maxLength: 20 })}
         {showsPassword && field("password", "Password", {
           type: reveal ? "text" : "password", autoComplete: active === "login" ? "current-password" : "new-password", maxLength: 128,

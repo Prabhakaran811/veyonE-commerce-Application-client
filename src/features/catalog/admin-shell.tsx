@@ -13,8 +13,9 @@ export function AdminShell({ children, catalogue }: { children: ReactNode; catal
             <ul className="space-y-1 pl-2">
               <li><Link className="block rounded px-3 py-2 hover:bg-white/15" href="/admin/categories">Categories</Link></li>
               <li><Link className="block rounded px-3 py-2 hover:bg-white/15" href="/admin/subcategories">Subcategories</Link></li>
-              <li className="px-3 py-2 text-slate-300">Products (future module)</li>
-              <li className="px-3 py-2 text-slate-300">Brands (future module)</li>
+              <li><Link className="block rounded px-3 py-2 hover:bg-white/15" href="/admin/brands">Brands</Link></li>
+              <li><Link className="block rounded px-3 py-2 hover:bg-white/15" href="/admin/products">Products</Link></li>
+              <li><Link className="block rounded px-3 py-2 hover:bg-white/15" href="/admin/specification-templates">Specification templates</Link></li>
             </ul>
           </details>}
         </nav>

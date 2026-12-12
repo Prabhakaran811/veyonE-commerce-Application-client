@@ -3,11 +3,13 @@ import { ArrowRight, Boxes, Layers3, Shapes } from "lucide-react";
 import { PageContainer } from "@/components/store-shell";
 import { Button } from "@/components/ui/button";
 import { BackendStatus } from "@/features/status/backend-status";
+import { FeaturedBrands } from "@/features/brands/storefront";
+import { HomeCategories, HomeProductSection } from "@/features/products/discovery";
 
 const sections = [
   { href: "/products", label: "All products", icon: Boxes },
   { href: "/categories", label: "Categories", icon: Layers3 },
-  { href: "/brands", label: "Brands", icon: Shapes },
+  { href: "/brands", label: "Shop by Brand", icon: Shapes },
 ];
 
 export default function HomePage() {
@@ -33,6 +35,11 @@ export default function HomePage() {
             </Link>
           ))}
         </nav>
+        <HomeProductSection title="Featured Products" endpoint="featured" filter="featured=true" />
+        <HomeProductSection title="New Arrivals" endpoint="new-arrivals" filter="newArrival=true&sort=newest" />
+        <HomeProductSection title="Special Offers" endpoint="offers" filter="onOffer=true&sort=discount" />
+        <HomeCategories />
+        <FeaturedBrands home />
         {process.env.NODE_ENV === "development" && <BackendStatus />}
       </PageContainer>
     </>

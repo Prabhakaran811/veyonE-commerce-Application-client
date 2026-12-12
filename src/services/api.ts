@@ -28,19 +28,19 @@ async function request<T>(path: string, schema: ZodType<T>, init: RequestInit, s
   return z.object({ success: z.literal(true), data: schema, requestId: z.string() }).parse(body);
 }
 
-export function getApiData<T>(path: string, schema: ZodType<T>, signal?: AbortSignal) {
-  return request(path, schema, {}, signal);
+export function getApiData<T>(path: string, schema: ZodType<T>, signal?: AbortSignal, headers?: Record<string, string>) {
+  return request(path, schema, { headers }, signal);
 }
 
 export function postApiData<T>(path: string, body: unknown, schema: ZodType<T>) {
   return mutateApiData(path, "POST", body, schema);
 }
 
-export function mutateApiData<T>(path: string, method: "POST" | "PATCH" | "DELETE", body: unknown, schema: ZodType<T>) {
+export function mutateApiData<T>(path: string, method: "POST" | "PATCH" | "DELETE", body: unknown, schema: ZodType<T>, headers?: Record<string, string>) {
   const file = typeof File !== "undefined" && body instanceof File ? body : undefined;
   return request(path, schema, {
     method,
-    headers: { "Content-Type": file?.type ?? "application/json", "X-VEYON-CSRF": "1" },
+    headers: { ...headers, "Content-Type": file?.type ?? "application/json", "X-VEYON-CSRF": "1" },
     body: file ?? (body === undefined ? undefined : JSON.stringify(body)),
   });
 }

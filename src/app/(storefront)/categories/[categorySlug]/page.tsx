@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { EmptyState } from "@/components/page-state";
+import { ProductCatalogue } from "@/features/products/catalog";
 import { PageContainer } from "@/components/store-shell";
 import { CategoryArtwork, SubcategoryGrid } from "@/features/catalog/public-categories";
 import { readCategory } from "@/features/catalog/server-category";
@@ -18,7 +18,7 @@ export default async function Page({ params }: Props) {
       <div className="flex items-center gap-4"><CategoryArtwork url={category.imageUrl} /><h1 className="text-3xl font-bold">{category.name}</h1></div>
       <p className="whitespace-pre-line text-muted-foreground">{category.description || category.shortDescription}</p>
       <SubcategoryGrid category={category} />
-      <EmptyState title="No products available" description="Product listings will appear here when published." />
+      <ProductCatalogue scope={{ category: category.slug }} emptyTitle="No products available in this category yet." />
     </PageContainer>
   );
 }

@@ -1,7 +1,7 @@
-import { CatalogPage } from "@/features/catalog/catalog-page";
+import { BrandDirectory } from "@/features/brands/storefront";
 
-export const metadata = { title: "Brands" };
+export const metadata = { title: "Shop by Brand" };
 
 export default function Page() {
-  return <CatalogPage title="Brands" subject="brands" />;
+  return <BrandDirectory />;
 }

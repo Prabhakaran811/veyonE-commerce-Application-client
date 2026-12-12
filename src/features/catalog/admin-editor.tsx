@@ -6,6 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { getApiData } from "@/services/api";
+import { cn } from "@/lib/utils";
 import { mutateApiData, withAccess } from "./catalog-client";
 import { adminCatalogKey, adminItemSchema, inputStyle, type Kind, type TaxonomyItem } from "./taxonomy";
 
@@ -19,7 +20,7 @@ export function useParents(enabled: boolean) {
   });
 }
 
-export function Modal({ title, children, close }: { title: string; children: ReactNode; close: () => void }) {
+export function Modal({ title, children, close, className }: { title: string; children: ReactNode; close: () => void; className?: string }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const dialog = ref.current;
@@ -28,7 +29,7 @@ export function Modal({ title, children, close }: { title: string; children: Rea
   }, []);
   return (
     <dialog ref={ref} aria-label={title} onCancel={event => { event.preventDefault(); close(); }}
-      className="m-auto max-h-[90dvh] w-[min(94vw,44rem)] overflow-auto rounded-xl border border-border bg-background p-5 text-foreground shadow-xl backdrop:bg-navy/65 sm:p-7">
+      className={cn("m-auto max-h-[90dvh] w-[min(94vw,44rem)] overflow-auto rounded-xl border border-border bg-background p-5 text-foreground shadow-xl backdrop:bg-navy/65 sm:p-7", className)}>
       <h2 className="mb-5 text-xl font-semibold">{title}</h2>
       {children}
     </dialog>

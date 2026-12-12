@@ -4,6 +4,9 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { AccountMenu } from "@/features/auth/account-menu";
 import { CategoryNav } from "@/features/catalog/category-nav";
+import { HeaderProductSearch } from "@/features/products/discovery";
+import { ShoppingProvider } from "@/features/shopping/provider";
+import { ShoppingHeader } from "@/features/shopping/views";
 
 export function PageContainer({ children, className }: { children: ReactNode; className?: string }) {
   return <div className={cn("mx-auto w-full max-w-7xl px-5 sm:px-8", className)}>{children}</div>;
@@ -12,7 +15,7 @@ export function PageContainer({ children, className }: { children: ReactNode; cl
 const storeLinks = [
   { href: "/products", label: "All products" },
   { href: "/categories", label: "Categories" },
-  { href: "/brands", label: "Brands" },
+  { href: "/brands", label: "Shop by Brand" },
 ];
 
 export function StoreNavigation() {
@@ -38,6 +41,8 @@ export function StoreHeader() {
           <span className="rounded-md bg-primary p-2 text-primary-foreground"><CircuitBoard aria-hidden="true" size={22} /></span>
           <span>VEYON Commerce</span>
         </Link>
+        <HeaderProductSearch />
+        <ShoppingHeader />
         <AccountMenu />
       </PageContainer>
       <StoreNavigation />
@@ -57,5 +62,5 @@ export function StoreFooter() {
 }
 
 export function StoreShell({ children }: { children: ReactNode }) {
-  return <><StoreHeader /><main id="main" className="flex-1">{children}</main><StoreFooter /></>;
+  return <ShoppingProvider><StoreHeader /><main id="main" className="flex-1">{children}</main><StoreFooter /></ShoppingProvider>;
 }
