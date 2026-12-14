@@ -10,6 +10,7 @@ import { Modal } from "@/features/catalog/admin-editor";
 import { getApiData } from "@/services/api";
 import { ProductImage, ProductPrice, Availability, ProductCard } from "./card";
 import { ProductShopping } from "@/features/shopping/actions";
+import { BuyNow } from "@/features/checkout/entry";
 import { assetUrl, cardsPage, detailSchema, productKey, type ProductDetail } from "./model";
 
 function Gallery({ images }: { images: ProductDetail["images"] }) {
@@ -140,6 +141,7 @@ export function ProductDetails({ initial }: { initial: ProductDetail }) {
         <p className="text-sm">{product.shortDescription}</p>
         <ProductPrice product={product} expanded />
         <ProductShopping product={product} />
+        <BuyNow product={product} />
         <Availability status={product.availability} />
         <p className="text-sm">Minimum order {product.minOrder} {product.unit.toLowerCase()}{product.minOrder === 1 ? "" : "s"}</p>
         {product.dispatch && <p className="text-sm">{product.dispatch}</p>}

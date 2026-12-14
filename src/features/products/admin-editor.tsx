@@ -60,10 +60,11 @@ const optional = ["mpn", "model", "series", "country", "shortDescription", "desc
   "mrp", "sellingPrice", "offerPrice", "hsn", "dispatch", "weight", "packageWeight", "weightUnit", "length", "width", "height",
   "dimensionUnit", "warrantyDuration", "warrantyType", "warrantyDescription", "packageContents", "returnPolicy", "metaTitle", "metaDescription", "keywords"] as const;
 const moneyPattern = /^(?:0|[1-9]\d{0,11})(?:\.\d{1,2})?$/;
-function toBody(values: Form, status: ProductStatus, specs: Spec[]) {
+function toBody(values: Form, status: ProductStatus, specs: Spec[], existing: boolean) {
   return {
     ...values, ...Object.fromEntries(optional.map(key => [key, values[key] || null])),
     ...Object.fromEntries(numbers.map(key => [key, values[key] === "" && key === "maxOrder" ? null : Number(values[key])])),
+    ...(existing ? { quantity: undefined, lowStock: undefined } : {}),
     slug: values.slug || undefined, sku: values.sku || undefined, status,
     offerStart: values.offerStart ? new Date(values.offerStart).toISOString() : null,
     offerEnd: values.offerEnd ? new Date(values.offerEnd).toISOString() : null,
@@ -164,7 +165,7 @@ function ProductEditor({ item, options, refresh }: { item?: AdminProduct; option
       if (!values.name.trim()) { setSection(0); setError("name", { message: "Enter a product name." }); return; }
       if (!await trigger()) return;
       const { data } = await withAccess(() => mutateApiData("/admin/products" + (item ? "/" + item.id : ""), item ? "PATCH" : "POST",
-        toBody(values, status, specs), adminProductSchema));
+        toBody(values, status, specs, Boolean(item)), adminProductSchema));
       reset(defaults(data));
       setSpecs(data.specifications.map(specValues));
       setSpecDirty(false); setManualSlug(true);
@@ -194,7 +195,7 @@ function ProductEditor({ item, options, refresh }: { item?: AdminProduct; option
     <textarea rows={3} maxLength={maxLength} className={inputStyle} {...register(key)} />
   </label>;
   const integer = (key: NumberField, label: string, min = 0) => <label className="grid gap-1 text-sm font-medium">{label}
-    <input type="number" min={min} max={1000000000} className={inputStyle} {...register(key)} />
+    <input type="number" min={min} max={1000000000} className={inputStyle} readOnly={Boolean(item && (key === "quantity" || key === "lowStock"))} {...register(key)} />
   </label>;
   const checkbox = (key: Flag, label: string) => <label className="flex items-center gap-2 text-sm font-medium"><input type="checkbox" {...register(key)} />{label}</label>;
   const select = (key: TextField, label: string, choices: readonly (readonly [string, string])[]) => <label className="grid gap-1 text-sm font-medium">{label}

@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 export default async function AccountLayout({ children }: { children: ReactNode }) {
   const user = await requireSession("/account");
   const links = isStaff(user.role) ? [["/account", "My Profile"], ["/admin/dashboard", "Admin Dashboard"]] : [
-    ["/account", "My Profile"], ["/account/addresses", "Saved Addresses"], ["/account/billing", "Business Billing Profiles"],
+    ["/account", "My Profile"], ["/account/orders", "My Orders"], ["/account/addresses", "Saved Addresses"], ["/account/billing", "Business Billing Profiles"],
     ["/cart", "My Cart"], ["/wishlist", "My Wishlist"], ["/cart#saved-for-later", "Saved for Later"],
   ];
   return <StoreShell><PageContainer className="space-y-6 py-8">

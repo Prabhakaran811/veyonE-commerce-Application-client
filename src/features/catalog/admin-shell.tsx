@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LayoutDashboard, Layers3 } from "lucide-react";
+import { LayoutDashboard, Layers3, Settings } from "lucide-react";
 import type { ReactNode } from "react";
 
 export function AdminShell({ children, catalogue }: { children: ReactNode; catalogue: boolean }) {
@@ -18,6 +18,14 @@ export function AdminShell({ children, catalogue }: { children: ReactNode; catal
               <li><Link className="block rounded px-3 py-2 hover:bg-white/15" href="/admin/specification-templates">Specification templates</Link></li>
             </ul>
           </details>}
+          {catalogue && <Link href="/admin/commerce-settings" className="flex items-center gap-2 rounded-md px-3 py-2 hover:bg-white/15"><Settings size={18} aria-hidden="true" />Commerce Settings</Link>}
+          {catalogue && <div className="grid gap-1">
+            <Link className="rounded px-3 py-2 hover:bg-white/15" href="/admin/inventory">Inventory Management</Link>
+            <Link className="rounded px-3 py-2 hover:bg-white/15" href="/admin/orders">Orders</Link>
+            <Link className="rounded px-3 py-2 hover:bg-white/15" href="/admin/payments/collections">COD collections</Link>
+            <Link className="rounded px-3 py-2 hover:bg-white/15" href="/admin/payments/settlements">Settlements</Link>
+            <Link className="rounded px-3 py-2 hover:bg-white/15" href="/admin/payments/reconciliation">Payment reconciliation</Link>
+          </div>}
         </nav>
       </aside>
       <div className="min-w-0">{children}</div>

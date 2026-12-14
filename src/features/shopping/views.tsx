@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Availability, ProductImage, ProductPrice } from "@/features/products/card";
 import { rupees, stock, stockLabels } from "@/features/products/model";
 import { ShoppingLinks } from "./actions";
+import { CartCheckout } from "@/features/checkout/entry";
 import { useShopping } from "./provider";
 import type { List, ShoppingItem, Summary } from "./model";
 
@@ -125,10 +126,6 @@ function Status() {
   return null;
 }
 
-function Checkout() {
-  return <Button disabled className="w-full">Proceed to Checkout · Coming soon</Button>;
-}
-
 export function CartPage() {
   const { state, busy, perform } = useShopping();
   if (!state) return <Status />;
@@ -162,13 +159,13 @@ export function CartPage() {
     </div>
     {cart.length > 0 && <>
       <aside className={panel + " sticky top-4 hidden space-y-4 lg:block"}>
-        <h2 className="font-bold">Price details</h2><PriceSummary summary={state.summary} /><Checkout />
+        <h2 className="font-bold">Price details</h2><PriceSummary summary={state.summary} /><CartCheckout />
       </aside>
       <aside className={panel + " sticky bottom-2 grid gap-3 shadow-lg lg:hidden"}>
         <details><summary className="cursor-pointer font-semibold">Price details · {rupees(state.summary.total)}</summary>
           <div className="mt-3"><PriceSummary summary={state.summary} /></div>
         </details>
-        <Checkout />
+        <CartCheckout />
       </aside>
     </>}
   </div>;

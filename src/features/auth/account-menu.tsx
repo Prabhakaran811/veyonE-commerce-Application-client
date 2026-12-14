@@ -64,6 +64,7 @@ export function AccountMenu() {
       <nav aria-label="Account" className="absolute right-0 z-10 mt-2 grid w-52 gap-1 rounded-md border border-border bg-background p-2 shadow-lg">
         <Link className="rounded px-3 py-2 hover:bg-muted" href="/account">My Account</Link>
         {!isStaff(user.role) && <>
+          <Link className="rounded px-3 py-2 hover:bg-muted" href="/account/orders">My Orders</Link>
           <Link className="rounded px-3 py-2 hover:bg-muted" href="/account/addresses">Saved Addresses</Link>
           <Link className="rounded px-3 py-2 hover:bg-muted" href="/account/billing">Business Billing Profiles</Link>
           <Link className="rounded px-3 py-2 hover:bg-muted" href="/wishlist">My Wishlist</Link>
