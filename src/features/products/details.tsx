@@ -11,6 +11,7 @@ import { getApiData } from "@/services/api";
 import { ProductImage, ProductPrice, Availability, ProductCard } from "./card";
 import { ProductShopping } from "@/features/shopping/actions";
 import { BuyNow } from "@/features/checkout/entry";
+import { DeliveryAvailability } from "@/features/checkout/serviceability";
 import { assetUrl, cardsPage, detailSchema, productKey, type ProductDetail } from "./model";
 
 function Gallery({ images }: { images: ProductDetail["images"] }) {
@@ -145,6 +146,7 @@ export function ProductDetails({ initial }: { initial: ProductDetail }) {
         <Availability status={product.availability} />
         <p className="text-sm">Minimum order {product.minOrder} {product.unit.toLowerCase()}{product.minOrder === 1 ? "" : "s"}</p>
         {product.dispatch && <p className="text-sm">{product.dispatch}</p>}
+        <DeliveryAvailability />
         <dl className="grid grid-cols-2 gap-3 border-t border-border pt-3 sm:grid-cols-3">
           {basics.filter(([, value]) => value).map(([label, value]) => <div key={label}><dt className="text-xs text-muted-foreground">{label}</dt><dd className="break-words text-sm font-medium">{value}</dd></div>)}
         </dl>

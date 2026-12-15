@@ -65,6 +65,7 @@ export function AccountMenu() {
         <Link className="rounded px-3 py-2 hover:bg-muted" href="/account">My Account</Link>
         {!isStaff(user.role) && <>
           <Link className="rounded px-3 py-2 hover:bg-muted" href="/account/orders">My Orders</Link>
+          <Link className="rounded px-3 py-2 hover:bg-muted" href="/account/invoices">My Invoices</Link>
           <Link className="rounded px-3 py-2 hover:bg-muted" href="/account/addresses">Saved Addresses</Link>
           <Link className="rounded px-3 py-2 hover:bg-muted" href="/account/billing">Business Billing Profiles</Link>
           <Link className="rounded px-3 py-2 hover:bg-muted" href="/wishlist">My Wishlist</Link>

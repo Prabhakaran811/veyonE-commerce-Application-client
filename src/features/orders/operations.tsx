@@ -25,6 +25,10 @@ const fields:Record<string,Control[]>={
   ship:[["method","Delivery method","select:COURIER,TRANSPORT,OWN_VEHICLE,DIRECT,PICKUP",true],["carrier","Courier or transport provider"],["tracking","Tracking number"],["consignment","Consignment or LR number"],["date","Dispatch or pickup preparation time","datetime-local",true],["expected","Estimated delivery date","date"],["count","Package count","number",true],["weight","Weight (kg)","text",true],["remarks","Shipment remarks"]],
   deliver:[["date","Actual delivery time","datetime-local",true],["recipient","Recipient name"],["reference","Delivery confirmation reference"],["remarks","Delivery remarks"]],
   "out-for-delivery":[["remarks","Internal remarks"]],
+  "tracking-event":[["stage","Shipment milestone","select:PICKED_UP,IN_TRANSIT,REACHED_DESTINATION,RETURN_IN_TRANSIT",true],
+    ["date","Actual event time","datetime-local",true],["source","Source","select:MANUAL,COURIER_WEBSITE",true],
+    ["location","Facility or location"],["city","City"],["state","State"],["reference","Courier reference"],
+    ["description","Customer-visible update","text",true],["remarks","Internal remarks"]],
   "delivery-failed":[["reason","Failure reason","select:Customer unavailable,Customer refused delivery,Incorrect address,Customer unable to pay,Damaged package,Courier issue,Other",true],["date","Actual failure time","datetime-local",true],["remarks","Courier remarks"]],
   "retry-delivery":[["date","Next attempt date","date",true],["remarks","Internal remarks"]],
   "return-to-origin":[["reason","Return reason","text",true],["remarks","Internal remarks"]],
@@ -33,6 +37,8 @@ const fields:Record<string,Control[]>={
   notes:[["text","Note","text",true],["customerVisible","Show in customer timeline","checkbox"]],
   collection:[["amount","Amount received (₹)","text",true],["date","Collection time","datetime-local",true],["method","Collection method","select:COURIER,EMPLOYEE,DIRECT,PICKUP,OTHER",true],["provider","Collector or provider","text",true],["reference","Collection reference","text",true],["courierReference","Courier reference"],["remarks","Evidence review remarks"]],
 };
+names["tracking-event"]="Record tracking event";
+fields.ship.push(["pickupHours","Pickup operating hours"],["pickupInstructions","Customer pickup instructions"]);
 const dateTime=(date:string)=>new Date(date).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"});
 const nice=(value:string)=>value.replaceAll("_"," ").toLowerCase();
 function Fields({controls}:{controls:Control[]}){
@@ -79,12 +85,14 @@ export function AdminOrderOperations({ number, delivered, isCod, orderItems }: {
   if(query.isPending)return <p role="status" className={panel}>Loading order actions…</p>;
   if(!query.data)return <div className={panel} role="alert">{query.error?.message} <Button onClick={()=>void query.refetch()}>Retry</Button></div>;
   const data=query.data, choices=[...data.actions,...(delivered&&isCod?["collection"]:[])];
+  const shipment=object.safeParse(data.operations.shipment).data;
   return <section className={panel}>
     <h2 className="text-xl font-bold">Order operations</h2>
     <div className="flex flex-wrap gap-2">{choices.map(action=><Button key={action} size="sm" variant={selected===action?"default":"secondary"} onClick={()=>{select(action);mutation.reset();}}>{names[action]??action}</Button>)}</div>
     {Boolean(data.operations.packing)&&<div className="flex flex-wrap gap-3 text-sm text-primary">
       <a href={assetUrl(url+"/packing-slip")} target="_blank" rel="noreferrer">Preview or print packing slip</a>
       <a href={assetUrl(url+"/packing-slip?download=1")}>Download PDF</a>
+      {shipment&&shipment.method!=="PICKUP"&&<a href={assetUrl(url+"/shipping-label")} target="_blank" rel="noreferrer">Print shipping label</a>}
     </div>}
     {selected&&<form className="space-y-3 rounded border p-3" key={selected} onSubmit={submit}>
       <h3 className="font-semibold">{names[selected]}</h3>
@@ -102,6 +110,7 @@ export function AdminOrderOperations({ number, delivered, isCod, orderItems }: {
       <Link className="text-sm text-primary" href="/admin/payments/collections">Open payment verification</Link></div>}
     <h3 className="font-semibold">Administrative activity</h3>
     {data.activity.map((activity,index)=><div key={index} className="border-b pb-2 text-sm"><strong>{names[activity.action]??activity.action}</strong> · {dateTime(activity.createdAt)}
+      {activity.action==="tracking-event"&&<p>{[activity.payload.stage,activity.payload.description,activity.payload.location].filter(value=>typeof value==="string").join(" · ")}</p>}
       <p className="text-muted-foreground">Administrator {activity.actor}</p>
       {typeof (activity.payload.text??activity.payload.remarks??activity.payload.reason)==="string"&&<p>{String(activity.payload.text??activity.payload.remarks??activity.payload.reason)}</p>}
     </div>)}

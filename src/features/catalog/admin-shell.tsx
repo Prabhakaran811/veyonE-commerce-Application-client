@@ -23,6 +23,9 @@ export function AdminShell({ children, catalogue }: { children: ReactNode; catal
             <Link className="rounded px-3 py-2 hover:bg-white/15" href="/admin/inventory">Inventory Management</Link>
             <Link className="rounded px-3 py-2 hover:bg-white/15" href="/admin/orders">Orders</Link>
             <Link className="rounded px-3 py-2 hover:bg-white/15" href="/admin/payments/collections">COD collections</Link>
+            <Link className="rounded px-3 py-2 hover:bg-white/15" href="/admin/shipping">Shipping and tracking</Link>
+            <Link className="rounded px-3 py-2 hover:bg-white/15" href="/admin/invoices">Billing and invoices</Link>
+            <Link className="rounded px-3 py-2 hover:bg-white/15" href="/admin/settings/invoice">Invoice Settings</Link>
             <Link className="rounded px-3 py-2 hover:bg-white/15" href="/admin/payments/settlements">Settlements</Link>
             <Link className="rounded px-3 py-2 hover:bg-white/15" href="/admin/payments/reconciliation">Payment reconciliation</Link>
           </div>}
